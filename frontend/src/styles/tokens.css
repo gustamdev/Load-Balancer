@@ -1,0 +1,102 @@
+/* Design tokens: the single source for colors, type, spacing, radius and motion.
+   /design reads these same variables at runtime. Spec: docs/design/redesign-spec.md. */
+:root {
+  /* color: light (shop and /design; the admin sets its own in admin.css) */
+  color-scheme: light;
+  --c-bg: #ffffff;
+  --c-surface: #f5f5f5;      /* cards, sidebar */
+  --c-surface-2: #ebebeb;    /* chips, hover rows */
+  --c-fg: #0a0a0a;
+  --c-fg-muted: #666666;     /* 5.74:1 on bg */
+  --c-border: #e0e0e0;       /* decoration only, never the sole edge of a control */
+  --c-border-strong: #8c8c8c; /* input, chip, stepper, toggle edge: 3.36:1 on bg */
+  --c-inverse-bg: #141414;
+  --c-inverse-fg: #ffffff;
+  --c-focus: #0a0a0a;
+  --c-ok: #2d6a4f;
+  --c-warn: #8a5a00;
+  --c-err: #a3262a;
+  --c-node-a: #0a0a0a;       /* replica grays, always paired with the letter chip (.rid) */
+  --c-node-b: #4a4a4a;
+  --c-node-c: #767676;
+  --c-on-node: #ffffff;
+  --c-scrim: rgb(0 0 0 / 0.45);
+  --c-btn-hover: #2a2a2a;
+
+  /* type */
+  --f-display: 'Archivo', system-ui, sans-serif;
+  --f-body: 'Archivo', system-ui, sans-serif;
+  --f-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --fs-2xs: 0.75rem;   /* 12 utility, table head */
+  --fs-xs: 0.8125rem;  /* 13 badges, admin dense */
+  --fs-sm: 0.875rem;   /* 14 card text, nav */
+  --fs-md: 1rem;       /* 16 body, buttons */
+  --fs-lg: 1.5rem;     /* 24 product title, drawer title */
+  --fs-xl: 1.875rem;   /* 30 section title */
+  --fs-2xl: clamp(2.375rem, 3.2vw, 2.875rem); /* 38 to 46 page title */
+  --fs-hero: clamp(2.75rem, 6.4vw, 5.5rem);   /* 44 to 88 hero */
+  --lh-tight: 0.92;
+  --lh-head: 1.08;
+  --lh-body: 1.45;
+  --tr-head: -0.03em;  /* uppercase headings */
+  --tr-hero: -0.045em; /* hero is big enough to tighten */
+  --tr-label: 0.18em;  /* uppercase micro labels */
+  --tr-chip: 0.1em;    /* badge, stock badge */
+
+  /* spacing (4 px scale) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --gutter: 2px;                         /* product grid */
+  --page-x: clamp(0px, 7.6vw, 110px);    /* outer margin of content column */
+  --page-max: 1440px;
+
+  /* radius: square by default, 4 px at most */
+  --r-0: 0;
+  --r-1: 2px;
+  --r-2: 4px;
+
+  /* motion */
+  --d-fast: 150ms;
+  --d-base: 300ms;
+  --d-slow: 500ms;
+  --ease: cubic-bezier(0.3, 0, 0, 1);       /* decisive start, soft tail */
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+
+  /* size */
+  --h-btn: 48px;
+  --h-btn-sm: 32px;
+  --h-header: 64px;
+}
+
+.theme-dark {
+  color-scheme: dark;
+  --c-bg: #0a0a0a;
+  --c-surface: #141414;
+  --c-surface-2: #1f1f1f;
+  --c-fg: #f5f5f5;
+  --c-fg-muted: #a3a3a3;
+  --c-border: #2e2e2e;
+  --c-border-strong: #6e6e6e;
+  --c-inverse-bg: #f5f5f5;
+  --c-inverse-fg: #0a0a0a;
+  --c-focus: #f5f5f5;
+  --c-ok: #7bc99a;
+  --c-warn: #d9a441;
+  --c-err: #e88080;
+  --c-node-a: #f5f5f5;
+  --c-node-b: #b0b0b0;
+  --c-node-c: #7a7a7a;
+  --c-on-node: #0a0a0a;
+  --c-btn-hover: #d9d9d9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-fast: 0ms; --d-base: 0ms; --d-slow: 0ms; }
+}

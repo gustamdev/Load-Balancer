@@ -1,0 +1,18 @@
+[project]
+name = "lb-lab-backend"
+version = "0.1.0"
+description = "LB Lab: 3 FastAPI replicas behind a didactic Python load balancer"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn[standard]", "httpx"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+# Ignora versões publicadas há menos de ~7 dias: dá tempo de pacote malicioso ser pego.
+exclude-newer = "2026-12-02T00:00:00Z"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
